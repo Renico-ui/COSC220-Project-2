@@ -1,0 +1,59 @@
+#include "miniStackVT.h"
+#include<vector>  
+#include <iostream>  
+using namespace std;  
+ 
+template<typename T>  
+miniStackVT<T>::miniStackVT() {       
+       elementCount = 0;  
+ 
+}  
+ 
+template<typename T>  
+miniStackVT<T>::~miniStackVT()  
+{  
+ 
+}  
+ 
+template<typename T>  
+int miniStackVT<T>::size() const  
+{  
+       return elementCount;  
+}  
+ 
+template<typename T>  
+bool miniStackVT<T>::isEmpty() const  
+{  
+       return elementCount == 0;  
+ 
+}  
+ 
+template<typename T>  
+void miniStackVT<T>::Push(const T& item)  
+{  
+       content.push_back(item);  
+       elementCount++;  
+}  
+ 
+template<typename T>
+void miniStackVT<T>::printStack() const
+{
+    for(int i = content.size() - 1; i >= 0; i--) {
+        cout << content[i] << " ";
+    }
+    cout << endl;
+}
+ 
+template<typename T>  
+void miniStackVT<T>::pop()  
+{  
+       content.pop_back();  
+       elementCount--;  
+}  
+ 
+template<typename T>  
+T& miniStackVT<T>::TopStack()  
+{  
+       return content.back(); 
+ 
+} 
