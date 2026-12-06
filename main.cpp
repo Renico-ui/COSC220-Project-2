@@ -6,51 +6,201 @@
 #include "miniQueueVT.h"
 #include "miniQueueDA.h"
 
-
 #include <iostream>
+#include <list>
+#include <vector>
+
+template <typename Stack>
+void stackMenu(Stack &stack);
+
+template <typename Queue>
+void queueMenu(Queue &queue);
+
 using namespace std;
 
-int main() {
+int main()
+{
 
+    int number;
 
-    miniStackLT<int> stack;
-    try
+    cout << "What data structure do you want \n 1. Stack\n 2. Queue\n 3. Exit Program";
+    // 1. Stack
+    // 2. Queue
+    // 3. Quit Program
+    cin >> number;
+
+    if (number == 1)
     {
-        stack.pop();
-    } 
-    catch (stackEmpty& e) 
-    {
-        cout << e.what() << endl;
+        int sChoice;
+        cout << "You choose the Stack. Which implementation do you want for the Stack. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
+        cin >> sChoice;
+        switch (sChoice)
+        {
+        case 1:
+        {
+            miniStackLT<int> stack;
+            stackMenu(stack);
+            break;
+        }
+        case 2:
+        {
+            miniStackVT<int> stack;
+            stackMenu(stack);
+            break;
+        }
+        case 3:
+        {
+            miniStackDA<int> stack;
+            stackMenu(stack);
+            break;
+        }
+        }
     }
-
-    stack.Push(1);
-    stack.Push(2);
-    stack.Push(3);
-    stack.printStack();
-    stack.pop();
-    stack.printStack();
-    cout << stack.TopStack() << endl;
-
-
-    cout << "Queue" << endl;
-
-    miniQueueLT<int> queue;
-    try
+    else if (number == 2)
     {
-        queue.dequeue();  // Queue is empty!
+        int qChoice;
+        cout << "You choose the Queue. Which implementation do you want for the Queue. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
+        cin >> qChoice;
+        switch (qChoice)
+        {
+        case 1:
+        {
+            miniQueueLT<int> queue;
+            queueMenu(queue);
+            break;
+        }
+        case 2:
+        {
+            miniQueueVT<int> queue;
+            queueMenu(queue);
+            break;
+        }
+        case 3:
+        {
+            miniQueueDA<int> queue;
+            queueMenu(queue);
+            break;
+        }
+        }
     }
-    catch (queueEmpty& e)
-    {
-        cout << "Error: " << e.what() << endl;
-    }
-     queue.enqueue(3);
-    queue.enqueue(4);
-    queue.enqueue(5);
-    queue.printQueue();
-    cout << queue.front() << endl;
-    queue.dequeue();
-    queue.printQueue();
-    
 
     return 0;
+}
+
+template <typename Stack>
+void stackMenu(Stack &stack)
+{
+    int operation;
+
+    while (true)
+    {
+        cout << "\n===== Stack Operations =====" << endl;
+        cout << "1. Push" << endl;
+        cout << "2. Pop" << endl;
+        cout << "3. Display Stack and Size" << endl;
+        cout << "4. Display Top" << endl;
+        cout << "5. Return" << endl;
+
+        cout << "Select an operation: ";
+        cin >> operation;
+
+        switch (operation)
+        {
+        case 1:
+        {
+            int value;
+            cout << "Enter value: ";
+            cin >> value;
+
+            stack.Push(value);
+            break;
+        }
+
+        case 2:
+            stack.pop();
+            break;
+
+        case 3:
+            stack.printStack();
+            cout << "Size: " << stack.size() << endl;
+            break;
+
+        case 4:
+            cout << "Top: " << stack.TopStack() << endl;
+            break;
+
+        case 5:
+            return;
+
+        default:
+            cout << "Invalid selection." << endl;
+        }
+    }
+}
+
+template <typename Queue>
+void queueMenu(Queue &queue)
+{
+    int operation;
+
+    while (true)
+    {
+        cout << "\n===== Queue Operations =====" << endl;
+        cout << "1. Enqueue" << endl;
+        cout << "2. Dequeue" << endl;
+        cout << "3. Front" << endl;
+        cout << "4. Print Queue" << endl;
+        cout << "5. Size" << endl;
+        cout << "6. Empty" << endl;
+        cout << "7. Stop" << endl;
+
+        cout << "Select an operation: ";
+        cin >> operation;
+
+        switch (operation)
+        {
+        case 1:
+        {
+            int value;
+            cout << "Enter value: ";
+            cin >> value;
+
+            queue.enqueue(value);
+            break;
+        }
+
+        case 2:
+            queue.dequeue();
+            break;
+
+        case 3:
+            cout << "Front: " << queue.front() << endl;
+            break;
+
+        case 4:
+            queue.printQueue();
+            break;
+
+        case 5:
+            cout << "Size: " << queue.size() << endl;
+            break;
+        case 6:
+            if (queue.isEmpty())
+            {
+                cout << "Queue is Empty." << endl;
+                break;
+            }
+            else
+            {
+                cout << "There are elements in the queue" << endl;
+                queue.printQueue();
+                break;
+            }
+        case 7:
+            return;
+
+        default:
+            cout << "Invalid selection." << endl;
+        }
+    }
 }
