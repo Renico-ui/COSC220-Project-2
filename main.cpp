@@ -27,6 +27,8 @@ int main()
     // 1. Stack
     // 2. Queue
     // 3. Quit Program
+
+    while (true) {
     cin >> number;
 
     if (number == 1)
@@ -82,9 +84,15 @@ int main()
             break;
         }
         }
+    } 
+    else if (number == 3) 
+    {
+        return 0;
+    } 
+    else {
+        cout << "Invalid selection." << endl;
     }
-
-    return 0;
+    }
 }
 
 template <typename Stack>
@@ -117,7 +125,14 @@ void stackMenu(Stack &stack)
         }
 
         case 2:
-            stack.pop();
+            try
+            {
+                stack.pop();
+            }
+            catch (stackEmpty &e)
+            {
+                cout << "Error: " << e.what() << endl;
+            }
             break;
 
         case 3:
@@ -126,7 +141,14 @@ void stackMenu(Stack &stack)
             break;
 
         case 4:
-            cout << "Top: " << stack.TopStack() << endl;
+            try
+            {
+                cout << "Top: " << stack.TopStack() << endl;
+            }
+            catch (stackEmpty &e)
+            {
+                cout << "Error: " << e.what() << endl;
+            }
             break;
 
         case 5:
@@ -170,11 +192,23 @@ void queueMenu(Queue &queue)
         }
 
         case 2:
+        try {
             queue.dequeue();
+        }
+        catch (queueEmpty& e) 
+        {
+            cout << "Error: " << e.what() << endl;
+        }
             break;
 
         case 3:
+        try {
             cout << "Front: " << queue.front() << endl;
+        }
+        catch (queueEmpty& e) 
+        {
+            cout << "Error: " << e.what() << endl;
+        }
             break;
 
         case 4:

@@ -10,7 +10,7 @@ class miniQueueDA {
        public:  
                miniQueueDA();  
                ~miniQueueDA();  
-               void enqueue(const T& item); //add elements to the front of the queue  
+               void enqueue(const T& item); //add elements to the back of the queue  
                void dequeue(); //removes element at the front of the queue  
                T& front();   
                 void printQueue(); // Print all elements in queue (Front to Back)  

@@ -50,6 +50,8 @@ void miniStackDA<T>::Push(const T& item)
 template<typename T>
 void miniStackDA<T>::printStack() const
 {
+    //Displays Stack
+    //Calls Vector backward to mimic a Stack
     for (int i = elementCount - 1; i>= 0; i--) {
         cout << content[i] << " ";
     }
@@ -59,12 +61,19 @@ void miniStackDA<T>::printStack() const
 template<typename T>  
 void miniStackDA<T>::pop()  
 {  
+    //check if stack is empty
+    if (isEmpty())
+    throw stackEmpty("Stack is empty.");
        elementCount--;  
 }  
  
 template<typename T>  
 T& miniStackDA<T>::TopStack()  
 {  
+    //check if stack is empty
+    if (isEmpty())
+    throw stackEmpty("Stack is empty.");
+
        return content[elementCount-1];  
  
 } 

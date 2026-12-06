@@ -47,6 +47,10 @@ void miniStackVT<T>::printStack() const
 template<typename T>  
 void miniStackVT<T>::pop()  
 {  
+    //check if stack is empty
+    if (isEmpty())
+    throw stackEmpty("Stack is empty.");
+
        content.pop_back();  
        elementCount--;  
 }  
@@ -54,6 +58,10 @@ void miniStackVT<T>::pop()
 template<typename T>  
 T& miniStackVT<T>::TopStack()  
 {  
+    //check if stack is empty
+    if (isEmpty())
+        throw stackEmpty("Stack is empty");
+
        return content.back(); 
  
 } 
