@@ -59,10 +59,13 @@ T& miniQueueDA<T>::front() {
 
 template <typename T>
 void miniQueueDA<T>::printQueue() {
-   for(int i = 0; i < elementCount; i++) {
-   cout << "[" << content[i] << "]" << " ";
-   }
-   cout << endl;
+      cout << "Front --> ";
+
+    for (int i = 0; i < elementCount; i++) {
+        cout << "[" << content[i] << "] ";
+    }
+
+    cout << "<-- Back" << endl;
 }
 
 template <typename T>

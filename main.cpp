@@ -23,6 +23,7 @@ using namespace std;
 int main()
 {
 
+    cout << "This program uses integer (int) values." << endl;
     while (true)
     {
 
@@ -32,7 +33,7 @@ int main()
         // 1. Stack
         // 2. Queue
         // 3. Quit Program
-
+        cout << "Enter Choice: ";
         cin >> number;
 
         // stack choice
@@ -40,6 +41,8 @@ int main()
         {
             int sChoice;
             cout << "You choose the Stack. Which implementation do you want for the Stack. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
+
+            cout << "Enter Choice: ";
             cin >> sChoice;
             switch (sChoice)
             {
@@ -72,6 +75,8 @@ int main()
         {
             int qChoice;
             cout << "You choose the Queue. Which implementation do you want for the Queue. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
+
+             cout << "Enter Choice: ";
             cin >> qChoice;
             switch (qChoice)
             {
@@ -126,7 +131,7 @@ void stackMenu(Stack &stack)
         cout << "5. Display Top" << endl;
         cout << "6. Return" << endl;
 
-        cout << "Select an operation: ";
+        cout << "Enter Choice: ";
         cin >> operation;
 
         switch (operation)
@@ -134,7 +139,7 @@ void stackMenu(Stack &stack)
         case 1:
         {
             int value;
-            cout << "Enter value: ";
+            cout << "Enter Value: ";
             cin >> value;
 
             stack.Push(value);
@@ -197,7 +202,7 @@ void queueMenu(Queue &queue)
         cout << "6. Empty" << endl;
         cout << "7. Stop" << endl;
 
-        cout << "Select an operation: ";
+        cout << "Enter Choice: ";
         cin >> operation;
 
         switch (operation)
@@ -205,7 +210,7 @@ void queueMenu(Queue &queue)
         case 1:
         {
             int value;
-            cout << "Enter value: ";
+            cout << "Enter Value: ";
             cin >> value;
 
             queue.enqueue(value);

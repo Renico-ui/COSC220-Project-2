@@ -42,7 +42,14 @@ void miniStackVT<T>::printStack() const
     //Displays Stack
     //Calls vector backward to mimic a Stack
     for(int i = elementCount - 1; i >= 0; i--) {
-        cout << "[" << content[i] << "]" << endl;
+        cout << "[" << content[i] << "]";
+
+        if (i == elementCount - 1) {
+            cout << " <-- Top";
+        }
+        else if (i == 0) {
+            cout << " <-- Bottom of stack";
+        }
     }
     cout << endl;
 }

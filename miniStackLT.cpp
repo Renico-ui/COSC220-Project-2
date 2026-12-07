@@ -40,9 +40,21 @@ void miniStackLT<T>::Push(const T& item)
 template<typename T>
 void miniStackLT<T>::printStack() const
 {
+    int position = 0;
+
     for (auto it = content.begin(); it != content.end(); it++)
     {
-        cout << "[" << *it << "]" << endl;
+        cout << "[" << *it << "]";
+
+         if (position == 0) {
+            cout << " <-- Top";
+        }
+        else if (position == elementCount - 1) {
+            cout << " <-- Bottom of stack";
+        }
+
+        cout << endl;
+        position++;
     }
     cout << endl;
 }
