@@ -1,6 +1,8 @@
 #include "miniQueueVT.h"
 #include "ExceptionClasses.h"
 
+#include <iostream>
+
 template <typename T>
 miniQueueVT<T>::miniQueueVT() {
     elementCount = 0;

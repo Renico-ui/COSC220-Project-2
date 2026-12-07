@@ -1,6 +1,8 @@
 #include "miniQueueDA.h"
 #include "ExceptionClasses.h"
 
+#include <iostream>
+
 template <typename T>
 miniQueueDA<T>::miniQueueDA() {
     content = nullptr;

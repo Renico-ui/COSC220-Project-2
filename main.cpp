@@ -6,6 +6,8 @@
 #include "miniQueueVT.h"
 #include "miniQueueDA.h"
 
+#include "ExceptionClasses.h"
+
 #include <iostream>
 #include <list>
 #include <vector>
@@ -155,7 +157,8 @@ void stackMenu(Stack &stack)
             return;
 
         default:
-            cout << "Invalid selection." << endl;
+            cout << "Invalid implementation selection." << endl;
+            break;
         }
     }
 }
@@ -234,7 +237,8 @@ void queueMenu(Queue &queue)
             return;
 
         default:
-            cout << "Invalid selection." << endl;
+            cout << "Invalid implementation selection." << endl;
+            break;
         }
     }
 }

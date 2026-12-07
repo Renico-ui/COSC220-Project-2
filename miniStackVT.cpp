@@ -38,7 +38,9 @@ void miniStackVT<T>::Push(const T& item)
 template<typename T>
 void miniStackVT<T>::printStack() const
 {
-    for(int i = content.size() - 1; i >= 0; i--) {
+    //Displays Stack
+    //Calls vector backward to mimic a Stack
+    for(int i = elementCount - 1; i >= 0; i--) {
         cout << content[i] << " ";
     }
     cout << endl;

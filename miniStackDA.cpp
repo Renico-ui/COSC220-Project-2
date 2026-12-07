@@ -51,7 +51,7 @@ template<typename T>
 void miniStackDA<T>::printStack() const
 {
     //Displays Stack
-    //Calls Vector backward to mimic a Stack
+    //Calls array backward to mimic a Stack
     for (int i = elementCount - 1; i>= 0; i--) {
         cout << content[i] << " ";
     }

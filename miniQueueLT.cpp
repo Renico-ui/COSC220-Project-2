@@ -1,6 +1,8 @@
 #include "miniQueueLT.h"
 #include "ExceptionClasses.h"
 
+#include <iostream>
+
 template <typename T>
 miniQueueLT<T>::miniQueueLT() {
     elementCount = 0;
