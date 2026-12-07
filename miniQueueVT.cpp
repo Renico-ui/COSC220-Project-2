@@ -46,7 +46,7 @@ T& miniQueueVT<T>::front() {
 template <typename T>
 void miniQueueVT<T>::printQueue() {
    for(int i = 0; i < content.size(); i++) {
-    cout << content[i] << " ";
+    cout << "[" << content[i]  << "]" << " ";
    }
    cout << endl;
 }

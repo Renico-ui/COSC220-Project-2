@@ -1,5 +1,6 @@
 #include "miniStackVT.h"
 #include<vector>  
+#include "ExceptionClasses.h"
 #include <iostream>  
 using namespace std;  
  
@@ -41,7 +42,7 @@ void miniStackVT<T>::printStack() const
     //Displays Stack
     //Calls vector backward to mimic a Stack
     for(int i = elementCount - 1; i >= 0; i--) {
-        cout << content[i] << " ";
+        cout << "[" << content[i] << "]" << endl;
     }
     cout << endl;
 }

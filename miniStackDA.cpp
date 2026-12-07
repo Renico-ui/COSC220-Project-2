@@ -1,4 +1,5 @@
 #include "miniStackDA.h"  
+#include "ExceptionClasses.h"
 #include <iostream>  
 using namespace std;  
  
@@ -53,7 +54,7 @@ void miniStackDA<T>::printStack() const
     //Displays Stack
     //Calls array backward to mimic a Stack
     for (int i = elementCount - 1; i>= 0; i--) {
-        cout << content[i] << " ";
+         cout << "[" << content[i] << "]" << endl;
     }
     cout << endl;
 }

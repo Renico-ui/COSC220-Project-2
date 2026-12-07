@@ -40,7 +40,7 @@ template <typename T>
 void miniQueueLT<T>::printQueue() {
     for (auto it = content.begin(); it != content.end(); it++)
     {
-        cout << *it << " ";
+        cout << "[" << *it << "]" << " ";
     }
     cout << endl;
 }

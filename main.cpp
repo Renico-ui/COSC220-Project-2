@@ -23,77 +23,91 @@ using namespace std;
 int main()
 {
 
-    int number;
-
-    cout << "What data structure do you want \n 1. Stack\n 2. Queue\n 3. Exit Program";
-    // 1. Stack
-    // 2. Queue
-    // 3. Quit Program
-
-    while (true) {
-    cin >> number;
-
-    if (number == 1)
+    while (true)
     {
-        int sChoice;
-        cout << "You choose the Stack. Which implementation do you want for the Stack. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
-        cin >> sChoice;
-        switch (sChoice)
+
+        int number;
+
+        cout << "What data structure do you want \n 1. Stack\n 2. Queue\n 3. Exit Program" << endl;
+        // 1. Stack
+        // 2. Queue
+        // 3. Quit Program
+
+        cin >> number;
+
+        // stack choice
+        if (number == 1)
         {
-        case 1:
+            int sChoice;
+            cout << "You choose the Stack. Which implementation do you want for the Stack. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
+            cin >> sChoice;
+            switch (sChoice)
+            {
+            case 1:
+            {
+                miniStackLT<int> stack;
+                stackMenu(stack);
+                break;
+            }
+            case 2:
+            {
+                miniStackVT<int> stack;
+                stackMenu(stack);
+                break;
+            }
+            case 3:
+            {
+                miniStackDA<int> stack;
+                stackMenu(stack);
+                break;
+            }
+            default:
+            {
+                cout << "Invalid implementation selection." << endl;
+                break;
+            }
+            }
+        }
+        else if (number == 2)
         {
-            miniStackLT<int> stack;
-            stackMenu(stack);
-            break;
+            int qChoice;
+            cout << "You choose the Queue. Which implementation do you want for the Queue. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
+            cin >> qChoice;
+            switch (qChoice)
+            {
+            case 1:
+            {
+                miniQueueLT<int> queue;
+                queueMenu(queue);
+                break;
+            }
+            case 2:
+            {
+                miniQueueVT<int> queue;
+                queueMenu(queue);
+                break;
+            }
+            case 3:
+            {
+                miniQueueDA<int> queue;
+                queueMenu(queue);
+                break;
+            }
+            default:
+            {
+                cout << "Invalid implementation selection." << endl;
+                break;
+            }
+            }
         }
-        case 2:
+        else if (number == 3)
         {
-            miniStackVT<int> stack;
-            stackMenu(stack);
-            break;
+            return 0;
         }
-        case 3:
+        else
         {
-            miniStackDA<int> stack;
-            stackMenu(stack);
-            break;
+            cout << "Invalid selection." << endl;
         }
-        }
-    }
-    else if (number == 2)
-    {
-        int qChoice;
-        cout << "You choose the Queue. Which implementation do you want for the Queue. \n1. List\n 2. Vector\n 3. Dynamic Array" << endl;
-        cin >> qChoice;
-        switch (qChoice)
-        {
-        case 1:
-        {
-            miniQueueLT<int> queue;
-            queueMenu(queue);
-            break;
-        }
-        case 2:
-        {
-            miniQueueVT<int> queue;
-            queueMenu(queue);
-            break;
-        }
-        case 3:
-        {
-            miniQueueDA<int> queue;
-            queueMenu(queue);
-            break;
-        }
-        }
-    } 
-    else if (number == 3) 
-    {
-        return 0;
-    } 
-    else {
-        cout << "Invalid selection." << endl;
-    }
     }
 }
 
@@ -107,9 +121,10 @@ void stackMenu(Stack &stack)
         cout << "\n===== Stack Operations =====" << endl;
         cout << "1. Push" << endl;
         cout << "2. Pop" << endl;
-        cout << "3. Display Stack and Size" << endl;
-        cout << "4. Display Top" << endl;
-        cout << "5. Return" << endl;
+        cout << "3. Display Stack" << endl;
+        cout << "4. Size" << endl;
+        cout << "5. Display Top" << endl;
+        cout << "6. Return" << endl;
 
         cout << "Select an operation: ";
         cin >> operation;
@@ -139,10 +154,13 @@ void stackMenu(Stack &stack)
 
         case 3:
             stack.printStack();
-            cout << "Size: " << stack.size() << endl;
             break;
 
         case 4:
+            cout << "Size: " << stack.size() << endl;
+            break;
+
+        case 5:
             try
             {
                 cout << "Top: " << stack.TopStack() << endl;
@@ -153,7 +171,7 @@ void stackMenu(Stack &stack)
             }
             break;
 
-        case 5:
+        case 6:
             return;
 
         default:
@@ -195,23 +213,25 @@ void queueMenu(Queue &queue)
         }
 
         case 2:
-        try {
-            queue.dequeue();
-        }
-        catch (queueEmpty& e) 
-        {
-            cout << "Error: " << e.what() << endl;
-        }
+            try
+            {
+                queue.dequeue();
+            }
+            catch (queueEmpty &e)
+            {
+                cout << "Error: " << e.what() << endl;
+            }
             break;
 
         case 3:
-        try {
-            cout << "Front: " << queue.front() << endl;
-        }
-        catch (queueEmpty& e) 
-        {
-            cout << "Error: " << e.what() << endl;
-        }
+            try
+            {
+                cout << "Front: " << queue.front() << endl;
+            }
+            catch (queueEmpty &e)
+            {
+                cout << "Error: " << e.what() << endl;
+            }
             break;
 
         case 4:

@@ -42,7 +42,7 @@ void miniStackLT<T>::printStack() const
 {
     for (auto it = content.begin(); it != content.end(); it++)
     {
-        cout << *it << " ";
+        cout << "[" << *it << "]" << endl;
     }
     cout << endl;
 }
