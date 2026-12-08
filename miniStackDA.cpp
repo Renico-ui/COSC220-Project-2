@@ -62,6 +62,7 @@ void miniStackDA<T>::printStack() const
         else if (i == 0) {
             cout << " <-- Bottom of stack";
         }
+        cout << endl;
     }
     cout << endl;
 }

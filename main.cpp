@@ -180,7 +180,7 @@ void stackMenu(Stack &stack)
             return;
 
         default:
-            cout << "Invalid implementation selection." << endl;
+            cout << "Invalid Operation." << endl;
             break;
         }
     }
@@ -262,7 +262,7 @@ void queueMenu(Queue &queue)
             return;
 
         default:
-            cout << "Invalid implementation selection." << endl;
+            cout << "Invalid Operation." << endl;
             break;
         }
     }
